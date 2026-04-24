@@ -1,0 +1,56 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css"></head><body style="margin:0;padding:0;font-family:var(--font-sans);background:var(--color-paper)">
+<style>
+  .wm { font-family: var(--font-sans); font-weight: 800; letter-spacing:-.03em; line-height:1; display:inline-flex; align-items:center; gap:.4em }
+  .dot-dark { width:.7em; height:.7em; border-radius:.2em; background:#CC0000; display:inline-block }
+  .dot-light { width:.7em; height:.7em; border-radius:.2em; background:#CC0000; display:inline-block }
+  .row { display:grid; grid-template-columns: 1.4fr .9fr .9fr; height:200px; border-top:1px solid #EDEDEA }
+  .cell { position:relative; overflow:hidden; padding:22px; display:flex; flex-direction:column; justify-content:space-between }
+  .tag { font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase }
+  .meta { font-family: var(--font-mono); font-size:10.5px; line-height:1.55 }
+  .cone { position:absolute; inset:0; background: radial-gradient(ellipse 70% 55% at 30% 0%, rgba(204,0,0,.22) 0%, transparent 70%) }
+  .grain { position:absolute; inset:0; background-image:url(../assets/textures/texture-noise.svg); background-size:240px 240px; opacity:.18; mix-blend-mode:screen; pointer-events:none }
+  .mark { width:44px; height:44px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; letter-spacing:-.04em }
+</style>
+
+<!-- Row 1 — Primary / dark hero -->
+<div class="row" style="border-top:0">
+  <div class="cell" style="background:#1A1A18">
+    <div class="cone"></div>
+    <div class="grain"></div>
+    <div class="tag" style="position:relative;color:rgba(255,255,255,.55)">Primary · on dark</div>
+    <div class="wm" style="position:relative;font-size:72px;color:#fff"><span class="dot-dark"></span>Template</div>
+    <div class="meta" style="position:relative;color:rgba(255,255,255,.55)">Jakarta Sans 800 · −3% tracking<br>red square mark · wordmark placeholder</div>
+  </div>
+  <div class="cell" style="background:#FFFFFF;border-left:1px solid #EDEDEA">
+    <div class="tag" style="color:#8B8B85">On paper</div>
+    <div class="wm" style="font-size:44px;color:#1A1A18"><span class="dot-light"></span>Template</div>
+    <div class="meta" style="color:#8B8B85">mark in red-primary</div>
+  </div>
+  <div class="cell" style="background:#F5F0E8;border-left:1px solid #EDEDEA">
+    <div class="tag" style="color:#4A4A45">On warm tint</div>
+    <div class="wm" style="font-size:44px;color:#1A1A18"><span class="dot-light"></span>Template</div>
+    <div class="meta" style="color:#4A4A45">identical mark, warm surface</div>
+  </div>
+</div>
+
+<!-- Row 2 — Sizes -->
+<div class="row" style="grid-template-columns: 1fr 1fr 1fr">
+  <div class="cell" style="background:#FFFFFF;gap:14px;justify-content:center">
+    <div class="tag" style="color:#8B8B85;position:absolute;top:18px;left:22px">Sizes</div>
+    <div class="wm" style="font-size:28px;color:#1A1A18"><span class="dot-light"></span>Template</div>
+    <div class="meta" style="color:#8B8B85">Nav · 20 / 28 px</div>
+  </div>
+  <div class="cell" style="background:#FFFFFF;gap:14px;justify-content:center;border-left:1px solid #EDEDEA">
+    <div class="wm" style="font-size:14px;color:#1A1A18"><span class="dot-light"></span>Template</div>
+    <div class="meta" style="color:#8B8B85">Inline · 13–14 px<br>e.g. "Powered by"</div>
+  </div>
+  <div class="cell" style="background:#FFFFFF;gap:16px;justify-content:center;border-left:1px solid #EDEDEA;flex-direction:row;align-items:center">
+    <!-- Favicon lockup -->
+    <div class="mark" style="background:#1A1A18;color:#CC0000;font-size:20px">T</div>
+    <div class="mark" style="background:#CC0000;color:#fff;font-size:20px">T</div>
+    <div class="mark" style="background:#fff;color:#CC0000;font-size:20px;box-shadow:inset 0 0 0 1px #EDEDEA">T</div>
+    <div class="meta" style="color:#8B8B85;margin-left:4px">App icon<br>lockups</div>
+  </div>
+</div>
+
+</body></html>

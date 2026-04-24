@@ -1,0 +1,284 @@
+/* ============================================================
+   Template Core — Design Tokens
+   Red + muted-gray + warm neutral palette
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Geist+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ── Typography stack ───────────────────────────────────── */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Lora', ui-serif, Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* ── Core neutrals (muted gray + white) ─────────────────── */
+  --color-white: #FFFFFF;            /* cards, modals, primary bg */
+  --color-off-white: #F7F7F5;        /* page background (warm gray) */
+  --color-gray-light: #EDEDEA;       /* borders, dividers, input fields */
+  --color-gray-mid: #D4D4D0;         /* disabled states, secondary borders */
+  --color-gray-cool: #8B8B85;        /* placeholder text, captions */
+  --color-gray-dark: #4A4A45;        /* secondary text */
+  --color-near-black: #1A1A18;       /* primary text, headings */
+
+  /* ── Red accent scale (derived from #CC0000) ────────────── */
+  --color-red-light: #FEF2F2;        /* error/alert backgrounds */
+  --color-red-muted: #F5C6C6;        /* hover highlights */
+  --color-red-primary: #CC0000;      /* primary accent, CTAs, alerts */
+  --color-red-dark: #990000;         /* hover/pressed state on red buttons */
+
+  /* ── Optional warm accent ───────────────────────────────── */
+  --color-warm-bg: #F5F0E8;          /* alternate warm bg for hero / warm cards */
+  --color-warm-sand: #E8E0D4;        /* warm border alternative */
+
+  /* ── Brand aliases ──────────────────────────────────────── */
+  --color-brand: var(--color-red-primary);
+  --color-brand-strong: var(--color-red-dark);
+  --color-brand-light: var(--color-red-muted);
+  --color-brand-bright: var(--color-red-muted);
+  --color-brand-glow: var(--color-red-light);
+
+  /* ── Surfaces ───────────────────────────────────────────── */
+  /* Retains "dark" names for back-compat; remapped to the near-black neutral */
+  --color-base: var(--color-near-black);
+  --color-surface: #2A2A26;
+  --color-surface-2: #3A3A34;
+
+  /* Light/page surfaces */
+  --color-paper: var(--color-white);         /* cards, modals */
+  --color-canvas: var(--color-off-white);    /* app / page background */
+  --color-light: var(--color-off-white);     /* section tint */
+  --color-light-surface: var(--color-gray-light); /* chip / hover fills on light */
+
+  /* ── Text ───────────────────────────────────────────────── */
+  --color-text-primary: var(--color-near-black);   /* primary text, headings */
+  --color-text-on-light: var(--color-near-black);
+  --color-text-on-dark: var(--color-white);
+  --color-text-secondary: var(--color-gray-dark);  /* secondary text */
+  --color-text-deep: var(--color-gray-dark);       /* alias */
+  --color-text-muted: var(--color-gray-cool);      /* placeholders, captions */
+
+  /* ── Borders ────────────────────────────────────────────── */
+  --color-border: var(--color-gray-light);                    /* default dividers, inputs */
+  --color-border-strong: var(--color-gray-mid);               /* secondary borders */
+  --color-border-warm: var(--color-warm-sand);                /* warm alt border */
+  --color-dark-border: rgba(255, 255, 255, 0.08);
+  --color-dark-border-2: rgba(255, 255, 255, 0.15);
+  --color-light-border: var(--color-gray-light);
+  --color-brand-border: rgba(204, 0, 0, 0.25);
+  --color-error: var(--color-red-primary);
+  --color-error-border: rgba(204, 0, 0, 0.28);
+
+  /* ── Semantic ───────────────────────────────────────────── */
+  --color-info: #3B5BA5;                /* cool blue, muted */
+  --color-info-tint: #EEF1F8;
+  --color-success: #3a9a7a;
+  --color-success-tint: #ecf6f1;
+  --color-warning: #c98a3c;
+  --color-warning-tint: #fbf3e6;
+  --color-danger: var(--color-red-primary);
+  --color-danger-tint: var(--color-red-light);
+
+  /* ── Glow system (red-tinted) ───────────────────────────── */
+  --glow-brand: 0 0 40px rgba(204, 0, 0, 0.15);
+  --glow-strong: 0 0 80px rgba(204, 0, 0, 0.2);
+  --glow-scene: 0 0 80px rgba(204, 0, 0, 0.13), 0 0 160px rgba(204, 0, 0, 0.06);
+  --glow-stat-number: 0 0 16px rgba(204, 0, 0, 0.25);
+  --glow-hero-primary: 0 0 120px rgba(204, 0, 0, 0.10);
+  --glow-hero-secondary: 0 0 80px rgba(153, 0, 0, 0.07);
+  --glow-dark-cone: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(204,0,0,0.13) 0%, transparent 100%);
+
+  /* ── Scene tokens ───────────────────────────────────────── */
+  --scene-surface-bg: var(--color-white);
+  --scene-surface-border: var(--color-gray-light);
+  --scene-surface-shadow: 0 2px 12px rgba(26, 26, 24, 0.05), 0 0 0 1px var(--color-gray-light);
+  --scene-surface-shadow-elevated: 0 6px 24px rgba(26, 26, 24, 0.08), 0 0 0 1px var(--color-gray-light);
+  --scene-chrome-bg: var(--color-off-white);
+  --scene-chrome-border: var(--color-gray-light);
+  --scene-panel-bg: var(--color-off-white);
+  --scene-panel-border: var(--color-gray-light);
+  --scene-float-shadow: 0 4px 24px rgba(26, 26, 24, 0.12), 0 1px 4px rgba(26, 26, 24, 0.06);
+
+  /* ── Radii ──────────────────────────────────────────────── */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  /* ── Spacing scale (4px base) ───────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --ease-apple: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-reveal: 600ms;
+}
+
+/* ============================================================
+   SEMANTIC TYPE — drop-in classes
+   ============================================================ */
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background: var(--color-off-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display / hero — the gigantic on-light headings */
+.h-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(48px, 6vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.h1 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(30px, 3.5vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.h2 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(24px, 2.5vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+}
+
+.h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.h4 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+/* Body copy */
+.body-lg {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.body-sm {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+/* Eyebrow — small uppercase label */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gray-cool);
+}
+
+.eyebrow-on-dark {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Stat number */
+.stat-number {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-red-primary);
+  text-shadow: var(--glow-stat-number);
+}
+
+/* Gradient text — used on headline highlights */
+.text-gradient-brand {
+  background: linear-gradient(90deg, var(--color-red-primary) 0%, var(--color-red-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+code, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+/* ============================================================
+   SHADCN ALIASES
+   ============================================================ */
+:root {
+  --background: var(--color-off-white);
+  --foreground: var(--color-near-black);
+  --card: var(--color-white);
+  --card-foreground: var(--color-near-black);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-near-black);
+  --primary: var(--color-red-primary);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-gray-light);
+  --secondary-foreground: var(--color-near-black);
+  --muted: var(--color-off-white);
+  --muted-foreground: var(--color-gray-cool);
+  --accent: var(--color-warm-bg);
+  --accent-foreground: var(--color-near-black);
+  --destructive: var(--color-red-primary);
+  --destructive-foreground: var(--color-white);
+  --border: var(--color-gray-light);
+  --input: var(--color-gray-light);
+  --ring: var(--color-red-primary);
+  --radius: 8px;
+}

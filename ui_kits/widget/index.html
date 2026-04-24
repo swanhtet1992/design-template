@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>UI Kit — Chat Widget</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  html,body{margin:0;padding:0;background:#F7F7F5;font-family:var(--font-sans);color:#1A1A18;min-height:100vh;-webkit-font-smoothing:antialiased}
+  *{box-sizing:border-box}
+  .scrim{position:fixed;inset:0;background:url(../../assets/textures/texture-noise-light.svg);opacity:.5;pointer-events:none;mix-blend-mode:multiply}
+  @keyframes typing-dot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  .dot{animation:typing-dot 1.2s infinite}
+  .dot:nth-child(2){animation-delay:.15s}
+  .dot:nth-child(3){animation-delay:.3s}
+</style>
+</head>
+<body>
+<div class="scrim"></div>
+<div id="root"></div>
+<script type="text/babel" data-presets="env,react">
+const { useState, useEffect, useRef } = React;
+
+function Icon({ name, size = 16, color = 'currentColor', stroke = 2 }) {
+  const ref = useRef(null);
+  useEffect(() => { if (ref.current && window.lucide) window.lucide.createIcons({ icons: window.lucide.icons, nameAttr: 'data-lucide', attrs:{ 'stroke-width': stroke } }); }, [name]);
+  return <i ref={ref} data-lucide={name} style={{ width: size, height: size, color, display:'inline-flex' }}></i>;
+}
+
+function AgentAvatar({ size=32 }) {
+  return <div style={{width:size,height:size,borderRadius:999,background:'#CC0000',color:'#fff',fontSize:size*0.4,fontWeight:700,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>A</div>;
+}
+function UserAvatar({ size=32 }) {
+  return <div style={{width:size,height:size,borderRadius:999,background:'#1A1A18',color:'#fff',fontSize:size*0.4,fontWeight:700,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>U</div>;
+}
+
+function AgentBubble({ text }) {
+  return (
+    <div style={{display:'flex',alignItems:'flex-end',gap:8}}>
+      <AgentAvatar size={28}/>
+      <div style={{background:'#FFFFFF',borderRadius:'8px 8px 8px 0',padding:'9px 13px',fontSize:14,lineHeight:1.5,maxWidth:'72%',boxShadow:'0 1px 2px rgba(26,26,24,.06)',color:'#1A1A18',border:'1px solid #EDEDEA'}}>{text}</div>
+    </div>
+  );
+}
+function UserBubble({ text }) {
+  return (
+    <div style={{display:'flex',alignItems:'flex-end',gap:8,flexDirection:'row-reverse'}}>
+      <UserAvatar size={28}/>
+      <div style={{background:'#CC0000',color:'#fff',borderRadius:'8px 8px 0 8px',padding:'9px 13px',fontSize:14,lineHeight:1.5,maxWidth:'72%'}}>{text}</div>
+    </div>
+  );
+}
+function TypingBubble() {
+  return (
+    <div style={{display:'flex',alignItems:'flex-end',gap:8}}>
+      <AgentAvatar size={28}/>
+      <div style={{background:'#FFFFFF',borderRadius:'8px 8px 8px 0',padding:'11px 14px',boxShadow:'0 1px 2px rgba(26,26,24,.06)',display:'flex',gap:4,alignItems:'center',border:'1px solid #EDEDEA'}}>
+        <span className="dot" style={{width:6,height:6,borderRadius:999,background:'#8B8B85'}}/>
+        <span className="dot" style={{width:6,height:6,borderRadius:999,background:'#8B8B85'}}/>
+        <span className="dot" style={{width:6,height:6,borderRadius:999,background:'#8B8B85'}}/>
+      </div>
+    </div>
+  );
+}
+function DayDivider({ label }) {
+  return <div style={{textAlign:'center',fontSize:11,color:'#8B8B85',padding:'6px 0'}}>{label}</div>;
+}
+function CsatBubble() {
+  const [score,setScore] = useState(0);
+  const [sent,setSent] = useState(false);
+  return (
+    <div style={{display:'flex',alignItems:'flex-end',gap:8}}>
+      <AgentAvatar size={28}/>
+      <div style={{background:'#FFFFFF',borderRadius:'8px 8px 8px 0',padding:'12px 14px',boxShadow:'0 1px 2px rgba(26,26,24,.06)',maxWidth:'80%',border:'1px solid #EDEDEA'}}>
+        <div style={{fontSize:13,color:'#1A1A18',marginBottom:10}}>How would you rate this conversation?</div>
+        <div style={{display:'flex',gap:6}}>
+          {[1,2,3,4,5].map(s=>(
+            <button key={s} onClick={()=>{if(!sent){setScore(s);setSent(true)}}} style={{width:32,height:32,border:'1px solid '+(s<=score?'#c98a3c':'#EDEDEA'),background:s<=score?'#fbf3e6':'#fff',borderRadius:6,cursor:sent?'default':'pointer',fontSize:14,color:s<=score?'#c98a3c':'#8B8B85'}}>★</button>
+          ))}
+        </div>
+        {sent && <div style={{fontSize:11,color:'#3a9a7a',marginTop:8}}>Thanks — your feedback was sent.</div>}
+      </div>
+    </div>
+  );
+}
+
+function ConnectionPill() {
+  return <div style={{display:'inline-flex',alignItems:'center',gap:6,fontSize:11,color:'#ecf6f1'}}><span style={{width:6,height:6,borderRadius:999,background:'#3a9a7a'}}/>Online · usually replies in seconds</div>;
+}
+
+function Widget({ open, setOpen, msgs, setMsgs }) {
+  const [draft,setDraft] = useState('');
+  const [typing,setTyping] = useState(false);
+  const endRef = useRef(null);
+
+  useEffect(()=>{ if(endRef.current) endRef.current.scrollTop = endRef.current.scrollHeight; },[msgs,typing,open]);
+
+  const send = () => {
+    if (!draft.trim()) return;
+    const mine = draft; setDraft(''); setMsgs(m=>[...m,{role:'user',text:mine}]);
+    setTyping(true);
+    setTimeout(()=>{
+      setTyping(false);
+      setMsgs(m=>[...m,{role:'agent',text:'Thanks — let me look that up for you.'}]);
+    },1200);
+  };
+
+  if (!open) {
+    return (
+      <button onClick={()=>setOpen(true)} aria-label="Open chat" style={{position:'fixed',right:24,bottom:24,width:60,height:60,borderRadius:999,border:0,background:'#CC0000',color:'#fff',cursor:'pointer',boxShadow:'0 8px 24px rgba(204,0,0,.45)',display:'flex',alignItems:'center',justifyContent:'center'}}>
+        <Icon name="message-circle" size={24} color="#fff"/>
+      </button>
+    );
+  }
+
+  return (
+    <div style={{position:'fixed',right:24,bottom:24,width:380,height:560,background:'#fff',borderRadius:16,boxShadow:'0 20px 48px rgba(26,26,24,.18),0 0 0 1px #EDEDEA',overflow:'hidden',display:'flex',flexDirection:'column'}}>
+      <div style={{background:'#1A1A18',color:'#fff',padding:'14px 16px',display:'flex',alignItems:'center',gap:10,position:'relative',overflow:'hidden'}}>
+        <div style={{position:'absolute',inset:0,background:'radial-gradient(ellipse 70% 80% at 50% 0%, rgba(204,0,0,.3), transparent 70%)'}}/>
+        <div style={{position:'relative',display:'flex',alignItems:'center',gap:10,flex:1}}>
+          <AgentAvatar size={34}/>
+          <div>
+            <div style={{fontSize:14,fontWeight:600}}>Support</div>
+            <ConnectionPill/>
+          </div>
+        </div>
+        <button onClick={()=>setOpen(false)} style={{position:'relative',background:'transparent',border:0,color:'rgba(255,255,255,.75)',cursor:'pointer',width:28,height:28,display:'flex',alignItems:'center',justifyContent:'center',borderRadius:6}}><Icon name="minus" size={16} color="#fff"/></button>
+        <button onClick={()=>setOpen(false)} style={{position:'relative',background:'transparent',border:0,color:'rgba(255,255,255,.75)',cursor:'pointer',width:28,height:28,display:'flex',alignItems:'center',justifyContent:'center',borderRadius:6}}><Icon name="x" size={16} color="#fff"/></button>
+      </div>
+
+      <div ref={endRef} style={{flex:1,overflowY:'auto',background:'#F7F7F5',padding:'12px 14px',display:'flex',flexDirection:'column',gap:8}}>
+        <DayDivider label="Today · 2:14 PM"/>
+        {msgs.map((m,i)=> m.kind==='csat' ? <CsatBubble key={i}/> : m.role==='user' ? <UserBubble key={i} text={m.text}/> : <AgentBubble key={i} text={m.text}/>)}
+        {typing && <TypingBubble/>}
+      </div>
+
+      <div style={{borderTop:'1px solid #EDEDEA',padding:'10px 12px',background:'#fff'}}>
+        <div style={{display:'flex',gap:8,alignItems:'center'}}>
+          <button style={{width:32,height:32,border:0,borderRadius:8,background:'transparent',color:'#8B8B85',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center'}}><Icon name="paperclip" size={16} color="#8B8B85"/></button>
+          <input value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>e.key==='Enter'&&send()} placeholder="Type a message…" style={{flex:1,height:36,padding:'0 12px',border:'1px solid #EDEDEA',borderRadius:8,fontSize:14,fontFamily:'inherit',outline:'none',color:'#1A1A18'}}/>
+          <button onClick={send} disabled={!draft.trim()} style={{width:36,height:36,border:0,borderRadius:8,background:draft.trim()?'#CC0000':'#D4D4D0',color:'#fff',cursor:draft.trim()?'pointer':'default',display:'flex',alignItems:'center',justifyContent:'center'}}><Icon name="send" size={15} color="#fff"/></button>
+        </div>
+        <div style={{marginTop:6,fontSize:10,color:'#8B8B85',textAlign:'center'}}>Powered by <span style={{color:'#CC0000',fontWeight:600}}>your brand</span></div>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [open,setOpen] = useState(true);
+  const [msgs,setMsgs] = useState([
+    {role:'agent',text:"Hi — how can we help today?"},
+    {role:'user',text:"I'd like to update my appointment."},
+    {role:'agent',text:"I can help. Which date were you hoping to move to?"},
+    {role:'user',text:"Next Tuesday afternoon if possible."},
+    {role:'agent',text:"Tuesday 2:30 PM works. Confirming now — you'll get a reminder 24h before."},
+    {kind:'csat'}
+  ]);
+  return (
+    <div style={{padding:'80px 40px',maxWidth:900,margin:'0 auto',position:'relative'}}>
+      <div style={{fontSize:12,fontWeight:600,letterSpacing:'.12em',textTransform:'uppercase',color:'#8B8B85'}}>Host site preview</div>
+      <h1 style={{fontSize:42,fontWeight:700,letterSpacing:'-.02em',color:'#1A1A18',margin:'10px 0 14px'}}>Your product page — live chat in the corner.</h1>
+      <p style={{fontSize:16,color:'#4A4A45',maxWidth:540,lineHeight:1.6}}>This is a mock host page to demonstrate the embedded chat widget anchored bottom-right. Open, close, send messages — it's live.</p>
+      <div style={{marginTop:40,display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:16}}>
+        {[1,2,3].map(i=>(
+          <div key={i} style={{height:180,borderRadius:12,background:'#fff',border:'1px solid #EDEDEA',boxShadow:'0 2px 12px rgba(26,26,24,.04)'}}/>
+        ))}
+      </div>
+      <Widget open={open} setOpen={setOpen} msgs={msgs} setMsgs={setMsgs}/>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
